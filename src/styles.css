@@ -1,0 +1,105 @@
+/* Global Styles for Vakaliya Poultry Admin Panel */
+body {
+  font-family: 'Inter', sans-serif;
+  color: #2b3674;
+  background-color: #f4f7fe;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-sidebar {
+  width: 260px;
+  background: #ffffff;
+  min-height: 100vh;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.admin-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.card-custom {
+  border: none;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.03);
+  padding: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-custom:hover {
+  box-shadow: 0px 6px 22px rgba(0, 0, 0, 0.06);
+}
+
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+.badge-active {
+  background-color: #e6f4ea;
+  color: #1e8e3e;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.badge-inactive {
+  background-color: #fce8e6;
+  color: #d93025;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.nav-link-custom {
+  color: #a3aed0;
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: 12px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-link-custom:hover, .nav-link-custom.active {
+  background: #4318ff;
+  color: #ffffff;
+}
+
+.table-custom th {
+  background-color: #f8f9fc;
+  color: #a3aed0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.table-custom td {
+  vertical-align: middle;
+}
+
+/* Phones & tablets: the left sidebar slides in from a menu button instead of taking half the screen. */
+.sidebar-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .35); z-index: 1040; }
+@media (max-width: 991.98px) {
+  .admin-sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 1045;
+    transform: translateX(-100%); transition: transform .2s ease-out; overflow-y: auto;
+  }
+  .admin-sidebar.open { transform: none; }
+  .admin-content { padding: 12px; width: 100%; min-width: 0; }
+}
+
+/* Big numbers in summary cards stay on one line and shrink on small screens. */
+.kpi-value { font-size: clamp(1.15rem, 2.2vw, 1.75rem); white-space: nowrap; }
